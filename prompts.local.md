@@ -6,8 +6,6 @@
   -- https://stately.ai/docs/xstate-test so that we test all our possible machine states and transitions
   -- https://github.com/vitalets/playwright-bdd so that we can write BDD tests for our app (like "Given a user is on the chat page, when they click on the suggestions, then the message should be sent and displayed in the chat")
 
-→ split & describe your work with jj revisions; dont use subagents
-
 ---
 
 ## release
@@ -25,3 +23,10 @@ pnpm discord:setup:check). Agent can check secrets; you still make the Discord s
 
 - dont use subagents; do it all here.
 - as usual split & describe your work with jj revisions. add a lot of tests unit/integration/e2e.
+
+---
+
+- fix images/attachments uploading; e2e test one/multiple uploads
+- add webmcp
+
+- use portless
