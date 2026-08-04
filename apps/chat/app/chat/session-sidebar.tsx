@@ -151,19 +151,25 @@ const groupThreads = (threads: Thread[]): HistoryGroup[] => {
 interface SidebarItemProps {
   thread: Thread;
   isActive: boolean;
-  onDeleted?: () => void;
+  onDeleteStarted?: () => void;
   onChanged?: () => void;
   onCloned?: (threadId: string) => void;
 }
 
-const SidebarItem = ({ thread, isActive, onDeleted, onChanged, onCloned }: SidebarItemProps) => {
+const SidebarItem = ({
+  thread,
+  isActive,
+  onDeleteStarted,
+  onChanged,
+  onCloned,
+}: SidebarItemProps) => {
   const queryClient = useQueryClient();
   const { setOpenMobile } = useSidebar();
   const [state, send] = useMachine(sidebarItemMachine, {
     input: {
       thread,
       onRenamed: () => undefined,
-      onDeleted,
+      onDeleteStarted,
       onChanged,
       onCloned,
     },
@@ -418,7 +424,7 @@ export const SessionSidebar = () => {
                       key={thread.id}
                       thread={thread}
                       isActive={activeId === thread.id}
-                      onDeleted={() => {
+                      onDeleteStarted={() => {
                         if (activeId !== thread.id) return;
                         void navigate({
                           to: "/chat/{-$sessionId}",
